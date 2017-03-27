@@ -1,10 +1,10 @@
-前言# 
+# 前言 
 如何解决使用canvas绘制图片文字模糊的问题？  
 网上搜索有很多方法，但是尝试了下都没能解决，最后找到这个[https://github.com/jondavidjohn/hidpi-canvas-polyfill](https://github.com/jondavidjohn/hidpi-canvas-polyfill)
-原理# 
+# 原理 
 在window中有一个devicePixelRatio的属性，类似的，在canvas context中也存在一个BackingStorePixelRatio的属性，该属性的值决定了浏览器在渲染canvas之前会用几个像素来来存储画布信息。如果BackingStorePixelRatio值是2，将一张100x100像素的图片绘制到浏览器中，该图片首先会在内存中生成一张200x200的图片，然后浏览器渲染的时候，会按100x100的图片来渲染，因此就变成了200x200，正好和内存中的图片大小一致，因此不会出现失真的问题。    
 那我们怎样让所有手机都不失真呢？我们可以根据devicePixelRatio与BackingStorePixelRatio的比值来决定canvas绘制时的坐标和大小。对应的canvas画布大小也要根据比值来设置。     
-代码# 
+# 代码 
 ```
 function getRealRatio() {
     var prototype = CanvasRenderingContext2D.prototype;
