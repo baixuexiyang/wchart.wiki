@@ -1,1 +1,1 @@
-Welcome to the wchart wiki!
+canot delete
